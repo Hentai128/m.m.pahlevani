@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>پایگاه حفظ و نشر آثار کربلایی محمد پهلوانی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#111111; --card:#161616; --card2:#1c1c1c; --line:#2a2a2a;
+  --text:#f2f2f2; --muted:#8c8c8c; --red:#c8102e; --red2:#7a0b1c; --accent:#d9a441;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;max-width:520px;margin:0 auto;min-height:100vh;overflow-x:hidden;padding-bottom:90px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit;background:none}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(17,17,17,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1d1d1d;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.hbtn{background:#1a1a1a;border-radius:14px;height:50px;min-width:50px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;color:#9a9a9a;font-size:15px;transition:.25s}
+.hbtn:active{transform:scale(.95);background:#222}
+.logo{font-family:'Aref Ruqaa',serif;font-size:22px;line-height:1.1;text-align:center;color:#fff;text-shadow:0 0 18px rgba(200,16,46,.5)}
+.logo small{display:block;font-size:13px;color:var(--accent)}
+
+/* hero */
+.hero{position:relative;height:430px;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#a30f26 0,#4a0814 45%,#150407 100%);background-size:cover;background-position:center top;animation:zoom 18s ease-in-out infinite alternate}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(17,17,17,.1) 0,rgba(17,17,17,.2) 50%,var(--bg) 100%)}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero h1{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:34px;line-height:1.5;padding:0 20px;text-shadow:0 2px 20px #000;animation:fadeUp 1s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.particles{position:absolute;inset:0;pointer-events:none}
+.particles i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#ff3b50;opacity:.7;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-440px);opacity:0}}
+
+/* chips */
+.chips{display:flex;gap:10px;padding:6px 14px 4px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:1;min-width:max-content;background:var(--card2);border-radius:14px;padding:18px 18px;font-size:16px;color:#9a9a9a;text-align:center;transition:.25s}
+.chip:active,.chip.on{background:var(--red2);color:#fff}
+
+/* sections */
+section{margin-top:34px}
+.sec-h{display:flex;align-items:center;gap:12px;padding:0 20px;margin-bottom:18px}
+.sec-h .ic{color:#8a8a8a;font-size:22px}
+.sec-h h2{font-size:23px;font-weight:700;white-space:nowrap}
+.sec-h .ln{flex:1;height:1px;background:var(--line)}
+.sec-h a{color:#9a9a9a;font-size:15px;white-space:nowrap}
+
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 10px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+
+/* audio card */
+.acard{flex:0 0 82%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;transition:.3s}
+.acard:active{transform:scale(.98)}
+.cover{width:100%;aspect-ratio:1/1;border-radius:18px;background-size:cover;background-position:center;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cover .ph{font-size:54px;opacity:.35}
+.acard .meta{display:flex;align-items:center;gap:12px;margin-top:14px}
+.acard .t{flex:1;min-width:0}
+.acard .t b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acard .t span{font-size:14px;color:var(--muted)}
+.play{width:58px;height:58px;border-radius:50%;background:#6b6b6b;display:flex;align-items:center;justify-content:center;flex:none;transition:.25s}
+.play svg{width:22px;height:22px;fill:#fff}
+.play.on{background:var(--red);box-shadow:0 0 0 6px rgba(200,16,46,.25);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(200,16,46,.05)}}
+
+/* banner */
+.banner{margin:34px 16px 0;border-radius:22px;overflow:hidden;position:relative;height:150px;background:linear-gradient(120deg,#3a0610,#a30f26 55%,#5a0a18);display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #5a1522}
+.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-100%);animation:shine 4s infinite}
+@keyframes shine{to{transform:translateX(100%)}}
+.banner h3{font-family:'Aref Ruqaa',serif;font-size:30px;position:relative}
+.banner p{position:relative;font-size:14px;color:#ffd9de;margin-top:6px}
+.banner .btn{position:relative;display:inline-block;margin-top:8px;background:#fff;color:#7a0b1c;padding:6px 22px;border-radius:30px;font-weight:700;font-size:14px}
+
+/* styles grid */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 20px}
+.sbtn{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 10px;font-size:19px;color:#8f8f8f;text-align:center;transition:.25s}
+.sbtn:active{background:var(--red2);color:#fff;transform:scale(.97)}
+
+/* video card */
+.vcard{flex:0 0 86%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:18px;background:linear-gradient(135deg,#0c1a2e,#16335a);background-size:cover;background-position:center;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.thumb .pb{width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;transition:.25s}
+.thumb:active .pb{transform:scale(.9)}
+.pb svg{width:30px;height:30px;fill:#fff}
+.vcard h4{margin-top:14px;font-size:19px;font-weight:700}
+.vcard p{font-size:15px;color:var(--muted);margin-top:4px}
+
+/* session card */
+.scard{flex:0 0 86%;scroll-snap-align:center;border-radius:24px;overflow:hidden;position:relative;height:330px;border:1px solid var(--line);background:linear-gradient(160deg,#1a1a1a,#050505);background-size:cover;background-position:center}
+.scard::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 0,rgba(0,0,0,.1) 60%)}
+.scard .in{position:absolute;bottom:18px;right:18px;left:18px;z-index:2}
+.scard h4{font-size:19px;font-weight:700}
+.scard p{font-size:14px;color:#9a9a9a;margin-top:4px}
+
+/* hayat */
+.hlist{padding:0 20px;display:grid;gap:12px}
+.hitem{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;font-size:18px;transition:.25s}
+.hitem:active{background:var(--red2)}
+.hitem span{color:var(--accent);font-size:22px}
+
+footer{margin-top:50px;padding:30px 20px;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:14px;line-height:2}
+footer .logo{margin-bottom:6px}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:100;pointer-events:none}
+.drawer .ov{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:.3s}
+.drawer .pn{position:absolute;top:0;bottom:0;right:0;width:76%;max-width:320px;background:#141414;border-left:1px solid var(--line);transform:translateX(100%);transition:.35s;padding:26px 20px}
+.drawer.open{pointer-events:auto}
+.drawer.open .ov{opacity:1}
+.drawer.open .pn{transform:none}
+.pn a{display:block;padding:16px 8px;font-size:18px;border-bottom:1px solid #222}
+.pn a:active{color:var(--accent)}
+
+/* mini player */
+.mini{position:fixed;bottom:0;left:50%;transform:translate(-50%,120%);width:100%;max-width:520px;background:#1a1a1a;border-top:1px solid #333;padding:12px 16px;z-index:60;display:flex;align-items:center;gap:12px;transition:.35s}
+.mini.show{transform:translate(-50%,0)}
+.mini .tt{flex:1;min-width:0;font-size:15px}
+.mini .tt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .bar{height:4px;background:#333;border-radius:4px;margin-top:8px;overflow:hidden}
+.mini .bar i{display:block;height:100%;width:0;background:var(--red)}
+.mini .play{width:46px;height:46px;background:var(--red)}
+
+/* modal video */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal .box{width:100%;max-width:520px}
+.modal video,.modal iframe{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000;border:0}
+.modal .x{display:block;margin:14px auto 0;background:#222;padding:10px 30px;border-radius:30px}
+.modal .note{color:#999;text-align:center;padding:40px 10px;font-size:15px;line-height:2}
+
+.reveal{opacity:0;transform:translateY(26px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+/* ================= v2 : پنل‌های لوکس و انیمیشنی ================= */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+@keyframes cardIn{from{opacity:0;transform:translateY(60px) scale(.85) rotate(2deg);filter:blur(8px)}}
+@keyframes floaty{50%{transform:translateY(-8px)}}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.16) translate(-2%,-2%)}}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+@keyframes eq{to{height:100%}}
+@keyframes bgmove{50%{background-position:100% 50%}}
+@keyframes sweep{to{transform:translateX(250%) skewX(-20deg)}}
+
+/* عنوان بخش‌ها */
+.sec-h h2{background:linear-gradient(90deg,#fff,#e8b4bc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-h .ic{color:var(--red);filter:drop-shadow(0 0 8px rgba(200,16,46,.8));animation:floaty 3s ease-in-out infinite}
+.sec-h .ln{background:linear-gradient(90deg,transparent,rgba(200,16,46,.7),transparent);height:2px;border-radius:2px}
+
+/* کارت‌های اصلی */
+.row{padding:18px 16px 28px;gap:16px}
+.acard,.vcard,.scard{position:relative;border:0;isolation:isolate;opacity:.5;transform:scale(.9);
+  background:linear-gradient(160deg,#222 0%,#141414 55%,#1a0a0d 100%);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s,box-shadow .6s}
+.acard.act,.vcard.act,.scard.act{opacity:1;transform:scale(1);box-shadow:0 22px 55px -14px rgba(200,16,46,.55),0 0 0 1px rgba(255,255,255,.04) inset}
+.acard::before,.vcard::before,.scard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;z-index:5;pointer-events:none;
+  background:conic-gradient(from var(--ang),transparent 0,#c8102e 14%,#ffd27a 26%,transparent 42%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4.5s linear infinite}
+.reveal.in .row>*{animation:cardIn 1s cubic-bezier(.2,.8,.2,1) backwards}
+.row>*:nth-child(1){animation-delay:.05s!important}.row>*:nth-child(2){animation-delay:.2s!important}
+.row>*:nth-child(3){animation-delay:.35s!important}.row>*:nth-child(4){animation-delay:.5s!important}
+
+/* صوت */
+.acard{border-radius:28px;padding:14px}
+.cover{background:#0d0d0d;box-shadow:0 14px 34px -10px #000;border-radius:22px}
+.cover .im,.thumb .im,.scard .im{position:absolute;inset:0;background:linear-gradient(135deg,#4a0814,#12060a);background-size:cover;background-position:center;animation:kb 14s ease-in-out infinite alternate}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),transparent 55%),radial-gradient(circle at 80% 0,rgba(200,16,46,.35),transparent 55%);z-index:1}
+.cover::before{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-150%) skewX(-20deg);z-index:2;animation:sweep 5s ease-in-out infinite}
+.cover .ph{position:relative;z-index:1;font-size:72px;opacity:.55;animation:floaty 3.5s ease-in-out infinite;filter:drop-shadow(0 0 22px #c8102e)}
+.tag{position:absolute;top:12px;right:12px;z-index:3;background:linear-gradient(135deg,#e0213f,#8a0c20);padding:4px 14px;border-radius:30px;font-size:12px;font-weight:700;box-shadow:0 4px 14px rgba(200,16,46,.6)}
+.eq{position:absolute;bottom:14px;left:14px;z-index:3;display:flex;gap:4px;align-items:flex-end;height:30px;opacity:0;transition:.4s}
+.eq i{width:5px;height:25%;background:linear-gradient(to top,#c8102e,#ffd27a);border-radius:3px;animation:eq .8s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.1s}
+.acard.playing .eq{opacity:1}
+.acard.playing.paused .eq i{animation-play-state:paused}
+.acard.playing .cover{box-shadow:0 0 0 2px rgba(200,16,46,.7),0 0 40px rgba(200,16,46,.5)}
+.play{position:relative;background:linear-gradient(135deg,#e0213f,#8a0c20);box-shadow:0 8px 22px -4px rgba(200,16,46,.7);width:60px;height:60px}
+.play::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #e0213f;animation:ring 2s ease-out infinite}
+.play.on{animation:none;box-shadow:0 0 28px rgba(200,16,46,.9)}
+.acard .t b{font-size:18px}
+
+/* ویدئو */
+.vcard{border-radius:28px;padding:14px}
+.thumb{background:#0a1626;box-shadow:0 14px 34px -10px #000;border-radius:22px}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 60%);z-index:1}
+.thumb .pb{position:relative;z-index:3;width:78px;height:78px;background:rgba(200,16,46,.92);backdrop-filter:blur(6px);box-shadow:0 0 30px rgba(200,16,46,.8)}
+.thumb .pb::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:ring 2s ease-out infinite}
+.thumb .dur{position:absolute;bottom:10px;left:10px;z-index:3;background:rgba(0,0,0,.7);padding:3px 10px;border-radius:8px;font-size:12px}
+.vcard h4{background:linear-gradient(90deg,#fff,#f3c4cb);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* جلسات */
+.scard{border-radius:28px;height:340px;background:#0c0c0c}
+.scard::after{background:linear-gradient(to top,rgba(0,0,0,.95) 0,rgba(60,6,16,.35) 50%,transparent 80%);z-index:2}
+.scard .in{z-index:4}
+.scard .in p{color:#ffd27a}
+.scard .date{position:absolute;top:16px;right:16px;z-index:4;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);padding:6px 14px;border-radius:30px;font-size:13px}
+
+/* سبک‌ها */
+.grid2{gap:16px}
+.sbtn{position:relative;overflow:hidden;border:0;padding:30px 10px 24px;font-size:19px;font-weight:700;color:#e8e8e8;border-radius:22px;
+  background:linear-gradient(135deg,#1f1f1f,#141414);box-shadow:0 10px 26px -10px #000;transition:.4s}
+.sbtn::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#c8102e,#5a0a18);opacity:0;transition:.4s}
+.sbtn:active::before,.sbtn:hover::before{opacity:1}
+.sbtn::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:translateX(-200%) skewX(-20deg);animation:sweep 6s ease-in-out infinite}
+.sbtn:nth-child(2)::after{animation-delay:1s}.sbtn:nth-child(3)::after{animation-delay:2s}.sbtn:nth-child(4)::after{animation-delay:3s}
+.sbtn span,.sbtn em{position:relative;z-index:1;display:block}
+.sbtn em{font-style:normal;font-size:34px;margin-bottom:8px;animation:floaty 3s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(200,16,46,.7))}
+.sbtn:nth-child(2) em{animation-delay:.5s}.sbtn:nth-child(3) em{animation-delay:1s}.sbtn:nth-child(4) em{animation-delay:1.5s}
+
+/* هیئت‌ها */
+.hitem{position:relative;overflow:hidden;border:0;border-radius:20px;padding:20px;background:linear-gradient(135deg,#1e1e1e,#141414);box-shadow:0 8px 22px -10px #000;transition:.4s}
+.hitem::before{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,#c8102e,#ffd27a)}
+.hitem span{width:42px;height:42px;border-radius:14px;background:rgba(200,16,46,.18);display:flex;align-items:center;justify-content:center;color:#ff5a70}
+.hitem::after{content:"‹";margin-right:auto;font-size:26px;color:#666;transition:.3s}
+.hitem:active::after{transform:translateX(-8px);color:#fff}
+
+/* بنر */
+.banner{height:170px;border:0;border-radius:28px;background:linear-gradient(120deg,#3a0610,#b3122f,#5a0a18,#b3122f);background-size:300% 300%;animation:bgmove 8s ease infinite;box-shadow:0 18px 44px -14px rgba(200,16,46,.7)}
+.banner::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,210,122,.45),transparent 70%);top:-60px;right:-40px;animation:floaty 5s ease-in-out infinite}
+.banner h3{font-size:34px;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.banner .btn{animation:floaty 2.5s ease-in-out infinite;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+
+/* چیپ‌ها */
+.chip{position:relative;overflow:hidden;background:linear-gradient(135deg,#222,#161616);color:#ddd;font-weight:700;box-shadow:0 6px 16px -8px #000}
+.chip:active{background:linear-gradient(135deg,#c8102e,#5a0a18)}
+
+/* دکمه‌های پلی حرفه‌ای */
+.play,.thumb .pb{display:flex;align-items:center;justify-content:center;border:0;
+  background:radial-gradient(circle at 30% 25%,#ff5a70 0,#e0213f 38%,#8a0c20 100%);
+  box-shadow:0 10px 26px -6px rgba(200,16,46,.85),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,0,0,.35);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.play:active,.thumb:active .pb{transform:scale(.88)}
+.play svg,.thumb .pb svg{position:relative;z-index:2;width:46%;height:46%;fill:#fff;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));transition:transform .3s}
+.play svg.pl,.thumb .pb svg.pl{transform:translateX(1.5px)}
+.play::after,.thumb .pb::after{content:"";position:absolute;top:6%;left:14%;width:72%;height:42%;border-radius:50%;background:linear-gradient(to bottom,rgba(255,255,255,.35),transparent);pointer-events:none}
+.thumb .pb{background:radial-gradient(circle at 30% 25%,rgba(255,90,112,.95) 0,rgba(224,33,63,.92) 40%,rgba(120,10,30,.95) 100%);border:1.5px solid rgba(255,255,255,.35)}
+.thumb .pb svg{width:42%;height:42%}
+.play.on{box-shadow:0 0 0 5px rgba(200,16,46,.25),0 0 30px rgba(200,16,46,.9),inset 0 2px 3px rgba(255,255,255,.45),inset 0 -4px 8px rgba(0,0,0,.35)}
+.mini .play{width:48px;height:48px}
+
+/* ریپل لمس */
+.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rpl .7s ease-out forwards;pointer-events:none;z-index:9}
+@keyframes rpl{to{transform:scale(1);opacity:0}}
+/* ================= v4 : بهینه‌سازی سرعت و روانی ================= */
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.92)}}
+header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#111}
+.hero .bg{animation:none}
+.particles i:nth-child(n+9){display:none}
+
+/* حذف انیمیشن‌های سنگین بی‌نهایت */
+.acard::before,.vcard::before,.scard::before{display:none}
+.cover::before,.sbtn::after,.banner::after,.play::before,.thumb .pb::before{display:none;animation:none}
+.sec-h .ic,.sbtn em,.cover .ph,.banner .btn{animation:none;filter:none}
+.banner{animation:none;background-size:100% 100%}
+.cover .im,.thumb .im,.scard .im{animation:none;will-change:auto}
+.act .im{animation:kb 16s ease-in-out infinite alternate;will-change:transform}
+.sec-h h2,.vcard h4{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
+
+/* حذف فیلتر و سایه‌های سنگین */
+.play svg,.thumb .pb svg{filter:none}
+.thumb .pb{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 6px 18px rgba(200,16,46,.6)}
+.scard .date{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.7)}
+.acard,.vcard,.scard{box-shadow:0 0 0 1px rgba(255,255,255,.07);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .4s;will-change:transform,opacity;contain:layout style}
+.acard.act,.vcard.act,.scard.act{box-shadow:0 0 0 1.5px rgba(200,16,46,.75),0 10px 30px -10px rgba(200,16,46,.55)}
+.play{box-shadow:0 6px 16px -4px rgba(200,16,46,.8),inset 0 2px 3px rgba(255,255,255,.4)}
+.play.on{box-shadow:0 0 0 4px rgba(200,16,46,.28),0 0 18px rgba(200,16,46,.8)}
+.eq i{will-change:height}
+.row{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.reveal{transition:opacity .6s,transform .6s}
+</style>
+</head>
+<body>
+
+<header>
+  <button class="hbtn" id="menuBtn" aria-label="منو">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#9a9a9a"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>
+  </button>
+  <div class="logo">کربلایی<small>محمد پهلوانی</small></div>
+  <a class="hbtn" href="#social">رسانه ها <span>🔗</span></a>
+</header>
+
+<div class="hero">
+  <div class="bg" id="heroBg"></div>
+  <div class="particles" id="particles"></div>
+  <h1>پایگاه حفظ و نشر آثار<br>کربلایی محمد پهلوانی</h1>
+</div>
+
+<div class="chips">
+  <a class="chip" href="#audios">صوت ها</a>
+  <a class="chip" href="#videos">ویدئو ها</a>
+  <a class="chip" href="#sessions">جلسات</a>
+  <a class="chip" href="#pishvaz">پیشواز ها</a>
+</div>
+
+<section id="audios" class="reveal">
+  <div class="sec-h"><span class="ic">✿</span><h2>جدیدترین صوت ها</h2><div class="ln"></div><a href="#">مشاهده همه ‹</a></div>
+  <div class="row" id="audioRow"></div>
+</section>
+
+<div class="banner reveal">
+  <div>
+    <h3>فراخوان جذب خادمین</h3>
+    <p>برای خدمت در هیئت و جلسات ثبت نام کنید</p>
+    <a class="btn" href="#">ثبت نام</a>
+  </div>
+</div>
+
+<section id="styles" class="reveal">
+  <div class="sec-h"><span class="ic">✿</span><h2>سبک ها</h2><div class="ln"></div></div>
+  <div class="grid2">
+    <a class="sbtn" href="#"><em>🔥</em><span>شور</span></a>
+    <a class="sbtn" href="#"><em>🎛</em><span>تنظیم دیجیتالی</span></a>
+    <a class="sbtn" href="#"><em>💔</em><span>احساسی</span></a>
+    <a class="sbtn" href="#"><em>🕌</em><span>زمینه</span></a>
+  </div>
+</section>
+
+<section id="videos" class="reveal">
+  <div class="sec-h"><span class="ic">✿</span><h2>جدیدترین ویدئو ها</h2><div class="ln"></div><a href="#">مشاهده همه ‹</a></div>
+  <div class="row" id="videoRow"></div>
+</section>
+
+<section id="sessions" class="reveal">
+  <div class="sec-h"><span class="ic">✿</span><h2>آخرین جلسات</h2><div class="ln"></div><a href="#">مشاهده همه ‹</a></div>
+  <div class="row" id="sessionRow"></div>
+</section>
+
+<section id="pishvaz" class="reveal">
+  <div class="sec-h"><span class="ic">✿</span><h2>پیشواز ها</h2><div class="ln"></div></div>
+  <div class="row" id="pishRow"></div>
+</section>
+
+<section id="hayat" class="reveal">
+  <div class="sec-h"><span class="ic">✿</span><h2>هیئت ها</h2><div class="ln"></div></div>
+  <div class="hlist" id="hayatList"></div>
+</section>
+
+<footer id="social">
+  <div class="logo">کربلایی<small>محمد پهلوانی</small></div>
+  <div>این سایت یک پایگاه هواداری و نمونه است</div>
+  <div style="margin-top:10px;display:flex;gap:18px;justify-content:center">
+    <a href="#">اینستاگرام</a><a href="#">تلگرام</a><a href="#">آپارات</a><a href="#">ایتا</a>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer">
+  <div class="ov" id="drawerOv"></div>
+  <div class="pn">
+    <div class="logo" style="margin-bottom:20px">کربلایی<small>محمد پهلوانی</small></div>
+    <a href="#audios">صوت ها</a><a href="#videos">ویدئو ها</a><a href="#sessions">جلسات</a>
+    <a href="#pishvaz">پیشواز ها</a><a href="#styles">سبک ها</a><a href="#hayat">هیئت ها</a><a href="#social">رسانه ها</a>
+  </div>
+</div>
+
+<div class="mini" id="mini">
+  <button class="play on" id="miniPlay"><svg viewBox="0 0 24 24"><rect x="5.6" y="4.4" width="4.4" height="15.2" rx="1.8"/><rect x="14" y="4.4" width="4.4" height="15.2" rx="1.8"/></svg></button>
+  <div class="tt"><b id="miniTitle"></b><div class="bar"><i id="miniBar"></i></div></div>
+  <button id="miniClose" style="font-size:22px;color:#888">✕</button>
+</div>
+
+<div class="modal" id="modal">
+  <div class="box" id="modalBox"></div>
+</div>
+
+<script>
+/* ============================================================
+   اینجا همه محتوای سایت است. فقط آدرس عکس و فایل‌ها را عوض کن:
+   img  = آدرس عکس (مثلاً "images/a1.jpg")
+   src  = آدرس فایل صوت mp3
+   video= آدرس فایل ویدئو mp4 (یا لینک آپارات/یوتیوب embed)
+   ============================================================ */
+const DATA = {
+  hero: "",   // عکس بزرگ بالای صفحه
+  audios: [
+    {title:"رویا داره عشق با امام…", sub:"مناجات با امام حسین (ع)", img:"", src:""},
+    {title:"منی که قد خم شده", sub:"وفات حضرت ام‌البنین (س)", img:"", src:""},
+    {title:"شب غم و عزاست", sub:"شب اول محرم", img:"", src:""},
+    {title:"السلام ای غریب", sub:"شهادت امام رضا (ع)", img:"", src:""}
+  ],
+  videos: [
+    {title:"نماهنگ شیرت حلال مادر", sub:"وفات حضرت ام‌البنین (س)", img:"", video:""},
+    {title:"نماهنگ دلتنگی", sub:"شب عاشورا", img:"", video:""},
+    {title:"مناجات شبانه", sub:"شب‌های قدر", img:"", video:""}
+  ],
+  sessions: [
+    {title:"گزارش عزاداری ایام شهادت حضرت ام‌البنین (س)", sub:"۵ آذر ۱۴۰۵", img:""},
+    {title:"گزارش جلسه هفتگی", sub:"۱ آذر ۱۴۰۵", img:""},
+    {title:"گزارش شب‌های محرم", sub:"۲۰ مرداد ۱۴۰۵", img:""}
+  ],
+  pishvaz: [
+    {title:"پیشواز شهادت", sub:"پیشواز", img:"", src:""},
+    {title:"پیشواز ولادت", sub:"پیشواز", img:"", src:""}
+  ],
+  hayats: ["محفل نوار البقیع تهران","هیئت ریحانة الحسین","هیئت محبان اهل بیت"]
+};
+
+const $ = s => document.querySelector(s);
+const bgi = u => u ? `style="background-image:url('${u}')"` : "";
+const PLAY = '<svg class="pl" viewBox="0 0 24 24"><path d="M8.6 5.4c0-1.2 1.3-1.9 2.3-1.3l8.2 5.6c.9.6.9 1.9 0 2.6l-8.2 5.6c-1 .6-2.3-.1-2.3-1.3V5.4z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 24 24"><rect x="5.6" y="4.4" width="4.4" height="15.2" rx="1.8"/><rect x="14" y="4.4" width="4.4" height="15.2" rx="1.8"/></svg>';
+
+if(DATA.hero) $('#heroBg').style.backgroundImage=`url('${DATA.hero}')`;
+
+/* particles */
+for(let i=0;i<22;i++){
+  const p=document.createElement('i');
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(5+Math.random()*7)+'s';
+  p.style.animationDelay=(Math.random()*6)+'s';
+  p.style.width=p.style.height=(2+Math.random()*3)+'px';
+  $('#particles').appendChild(p);
+}
+
+/* render audios */
+function audioCard(a,i,key){
+  return `<div class="acard">
+    <div class="cover"><div class="im" style="${a.img?`background-image:url('${a.img}')`:''}"></div>${a.img?'':'<span class="ph">🎙</span>'}<span class="tag">جدید</span><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="meta">
+      <button class="play" data-k="${key}" data-i="${i}" aria-label="پخش">${PLAY}</button>
+      <div class="t"><b>${a.title}</b><span>${a.sub}</span></div>
+    </div></div>`;
+}
+$('#audioRow').innerHTML = DATA.audios.map((a,i)=>audioCard(a,i,'audios')).join('');
+$('#pishRow').innerHTML = DATA.pishvaz.map((a,i)=>audioCard(a,i,'pishvaz')).join('');
+
+$('#videoRow').innerHTML = DATA.videos.map((v,i)=>`
+  <div class="vcard">
+    <div class="thumb" data-v="${i}">
+      <div class="im" style="${v.img?`background-image:url('${v.img}')`:''}"></div>
+      <div class="pb">${PLAY}</div><span class="dur">▶ ویدئو</span>
+    </div>
+    <h4>${v.title}</h4><p>${v.sub}</p>
+  </div>`).join('');
+
+$('#sessionRow').innerHTML = DATA.sessions.map(s=>`
+  <div class="scard"><div class="im" style="${s.img?`background-image:url('${s.img}')`:''}"></div>
+    <span class="date">📅 ${s.sub}</span>
+    <div class="in"><h4>${s.title}</h4><p>مشاهده گزارش ‹</p></div>
+  </div>`).join('');
+
+$('#hayatList').innerHTML = DATA.hayats.map(h=>`<a class="hitem" href="#"><span>✿</span>${h}</a>`).join('');
+
+/* audio player */
+const audio = new Audio();
+let cur=null;
+function resetBtns(){document.querySelectorAll('.acard.playing').forEach(c=>c.classList.remove('playing','paused'));document.querySelectorAll('.play[data-k]').forEach(b=>{b.classList.remove('on');b.innerHTML=PLAY})}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.play[data-k]');
+  if(!b) return;
+  const item=DATA[b.dataset.k][b.dataset.i];
+  if(cur===item && !audio.paused){audio.pause();resetBtns();$('#miniPlay').innerHTML=PLAY;return}
+  resetBtns();
+  if(cur!==item){cur=item;audio.src=item.src||"";}
+  $('#miniTitle').textContent=item.title;
+  $('#mini').classList.add('show');
+  if(item.src){audio.play().catch(()=>{});}
+  b.classList.add('on');b.innerHTML=PAUSE;$('#miniPlay').innerHTML=PAUSE;
+  b.closest('.acard').classList.add('playing');
+});
+$('#miniPlay').onclick=()=>{
+  if(audio.paused){audio.play().catch(()=>{});$('#miniPlay').innerHTML=PAUSE;document.querySelectorAll('.acard.playing').forEach(c=>c.classList.remove('paused'))}
+  else{audio.pause();$('#miniPlay').innerHTML=PLAY;document.querySelectorAll('.acard.playing').forEach(c=>c.classList.add('paused'))}
+};
+$('#miniClose').onclick=()=>{audio.pause();$('#mini').classList.remove('show');resetBtns()};
+audio.ontimeupdate=()=>{if(audio.duration)$('#miniBar').style.width=(audio.currentTime/audio.duration*100)+'%'};
+audio.onended=()=>{resetBtns();$('#miniPlay').innerHTML=PLAY};
+
+/* video modal */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.thumb[data-v]');
+  if(!t) return;
+  const v=DATA.videos[t.dataset.v];
+  let inner;
+  if(!v.video) inner='<div class="note">هنوز فایل ویدئو برای این مورد تنظیم نشده.<br>آدرس را در بخش DATA بگذار.</div>';
+  else if(/aparat|youtube|youtu\.be/.test(v.video)) inner=`<iframe src="${v.video}" allowfullscreen></iframe>`;
+  else inner=`<video src="${v.video}" controls autoplay playsinline></video>`;
+  $('#modalBox').innerHTML=inner+'<button class="x" id="closeM">بستن</button>';
+  $('#modal').classList.add('open');
+});
+document.addEventListener('click',e=>{
+  if(e.target.id==='closeM'||e.target.id==='modal'){$('#modal').classList.remove('open');$('#modalBox').innerHTML=''}
+});
+
+/* drawer */
+$('#menuBtn').onclick=()=>$('#drawer').classList.add('open');
+$('#drawerOv').onclick=()=>$('#drawer').classList.remove('open');
+document.querySelectorAll('.pn a').forEach(a=>a.onclick=()=>$('#drawer').classList.remove('open'));
+
+/* کارتِ وسط بزرگ و روشن می‌شود */
+function markActive(row){
+  const r=row.getBoundingClientRect(), c=r.left+r.width/2;
+  let best=null,bd=1e9;
+  [...row.children].forEach(k=>{
+    const b=k.getBoundingClientRect(), d=Math.abs(b.left+b.width/2-c);
+    if(d<bd){bd=d;best=k}
+  });
+  [...row.children].forEach(k=>k.classList.toggle('act',k===best));
+}
+document.querySelectorAll('.row').forEach(row=>{
+  let t;
+  row.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>markActive(row))},{passive:true});
+  setTimeout(()=>markActive(row),100);
+  setTimeout(()=>markActive(row),1500);
+});
+
+/* ریپل لمس */
+document.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.acard,.vcard,.scard,.sbtn,.hitem,.chip,.hbtn,.banner .btn');
+  if(!el) return;
+  if(getComputedStyle(el).position==='static') el.style.position='relative';
+  el.style.overflow = el.style.overflow||'hidden';
+  const r=el.getBoundingClientRect(), s=Math.max(r.width,r.height)*2;
+  const d=document.createElement('span');
+  d.className='rp';
+  d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+  el.appendChild(d);
+  setTimeout(()=>d.remove(),700);
+});
+
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
